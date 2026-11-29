@@ -1,0 +1,266 @@
+@import "tailwindcss";
+@import "tw-animate-css";
+
+@custom-variant dark (&:is(.dark *));
+
+/* ------------------------------------------------------------------
+   Design tokens — premium Indian ethnic wear boutique
+   ------------------------------------------------------------------ */
+:root {
+  /* Brand palette */
+  --rose: #c77d91;
+  --rose-dark: #9c4f65;
+  --ivory: #fff9f5;
+  --burgundy: #783b50;
+  --sage: #dce8dd;
+  --canvas: #fcfaf8;
+  --ink: #292526;
+  --muted-ink: #74696d; /* darkened from #81777a to meet WCAG AA (5.0:1) */
+  --line: #ece4e1;
+
+  /* Shadcn semantic tokens mapped to the brand palette */
+  --background: var(--canvas);
+  --foreground: var(--ink);
+  --card: #ffffff;
+  --card-foreground: var(--ink);
+  --popover: #ffffff;
+  --popover-foreground: var(--ink);
+  --primary: var(--rose);
+  --primary-foreground: #ffffff;
+  --secondary: var(--ivory);
+  --secondary-foreground: var(--burgundy);
+  --muted: #f5efec;
+  --muted-foreground: var(--muted-ink);
+  --accent: var(--burgundy);
+  --accent-foreground: #ffffff;
+  --destructive: #b3261e;
+  --border: var(--line);
+  --input: var(--line);
+  --ring: var(--rose);
+  --radius: 0.25rem;
+}
+
+@theme inline {
+  --color-rose: var(--rose);
+  --color-rose-dark: var(--rose-dark);
+  --color-ivory: var(--ivory);
+  --color-burgundy: var(--burgundy);
+  --color-sage: var(--sage);
+  --color-canvas: var(--canvas);
+  --color-ink: var(--ink);
+  --color-muted-ink: var(--muted-ink);
+  --color-line: var(--line);
+
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+
+  /* Admin status palette (values are defined in .admin-theme below) */
+  --color-success: var(--success);
+  --color-success-fg: var(--success-fg);
+  --color-warning: var(--warning);
+  --color-warning-fg: var(--warning-fg);
+  --color-danger: var(--danger);
+  --color-danger-fg: var(--danger-fg);
+  --color-info: var(--info);
+  --color-info-fg: var(--info-fg);
+  --color-brand-rose: var(--brand-rose);
+  --color-brand-burgundy: var(--brand-burgundy);
+
+  --shadow-card: 0 1px 2px rgba(41, 37, 38, 0.04), 0 6px 20px -8px rgba(41, 37, 38, 0.08);
+  --shadow-pop: 0 10px 30px -10px rgba(41, 37, 38, 0.22);
+
+  --radius-sm: calc(var(--radius) - 2px);
+  --radius-md: var(--radius);
+  --radius-lg: calc(var(--radius) + 2px);
+  --radius-xl: calc(var(--radius) + 6px);
+
+  --font-sans: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
+  --font-serif: var(--font-playfair), ui-serif, Georgia, serif;
+  --font-heading: var(--font-playfair), ui-serif, Georgia, serif;
+
+  --container-site: 80rem;
+}
+
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+  }
+
+  html {
+    scroll-behavior: smooth;
+    -webkit-text-size-adjust: 100%;
+  }
+
+  body {
+    @apply bg-background text-foreground font-sans antialiased;
+    overflow-x: hidden;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4 {
+    @apply font-heading tracking-tight;
+  }
+
+  img {
+    @apply max-w-full;
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--rose);
+    outline-offset: 2px;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
+
+    *,
+    *::before,
+    *::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+    }
+  }
+}
+
+@layer utilities {
+  /* Invisibly enlarges a small inline target to a comfortable tap size. */
+  .hit-area {
+    position: relative;
+  }
+
+  .hit-area::after {
+    content: "";
+    position: absolute;
+    inset: -0.65rem -0.3rem;
+  }
+
+  .scrollbar-none {
+    scrollbar-width: none;
+  }
+
+  .scrollbar-none::-webkit-scrollbar {
+    display: none;
+  }
+}
+
+/* ------------------------------------------------------------------
+   Admin panel theme — scoped so the storefront palette is untouched.
+   Primary actions use burgundy (AA contrast with white text); dusty
+   rose is the accent for highlights, active states and charts.
+   ------------------------------------------------------------------ */
+.admin-theme,
+:root:has(.admin-theme) {
+  --background: #f8f7f6;
+  --foreground: #292526;
+  --card: #ffffff;
+  --card-foreground: #292526;
+  --popover: #ffffff;
+  --popover-foreground: #292526;
+  --primary: #783b50;
+  --primary-foreground: #ffffff;
+  --secondary: #f5efee;
+  --secondary-foreground: #783b50;
+  --muted: #f3f0ef;
+  --muted-foreground: #74696d;
+  --accent: #fbeff2;
+  --accent-foreground: #783b50;
+  --destructive: #d9534f;
+  --border: #eee8e7;
+  --input: #e2d9d8;
+  --ring: #c77d91;
+  --radius: 0.625rem;
+
+  --brand-rose: #c77d91;
+  --brand-burgundy: #783b50;
+  --success: #23845b;
+  --success-fg: #1b6b49;
+  --warning: #d99a35;
+  --warning-fg: #8a5a10;
+  --danger: #d9534f;
+  --danger-fg: #b23b37;
+  --info: #5588c7;
+  --info-fg: #3b6aa3;
+
+  font-family: var(--font-sans);
+  background: var(--background);
+  color: var(--foreground);
+}
+
+:root:has(.admin-theme) :where(h1, h2, h3, h4) {
+  font-family: var(--font-sans);
+  font-weight: 600;
+  letter-spacing: -0.012em;
+}
+
+:root:has(.admin-theme) :focus-visible {
+  outline: 2px solid var(--brand-rose);
+  outline-offset: 2px;
+}
+
+/* Browser print: show only the document being printed (invoices). */
+@media print {
+  .admin-theme .no-print {
+    display: none !important;
+  }
+
+  .admin-theme {
+    background: #ffffff !important;
+  }
+}
+
+/* Print only the invoice sheet (works for content rendered in a dialog portal). */
+@media print {
+  body * {
+    visibility: hidden !important;
+  }
+
+  .print-area,
+  .print-area * {
+    visibility: visible !important;
+  }
+
+  .print-area {
+    position: absolute !important;
+    inset: 0 auto auto 0 !important;
+    width: 100% !important;
+    margin: 0 !important;
+    border: 0 !important;
+    box-shadow: none !important;
+  }
+
+  [role="dialog"] {
+    position: static !important;
+    transform: none !important;
+    width: 100% !important;
+    max-width: none !important;
+    max-height: none !important;
+    overflow: visible !important;
+  }
+
+  html,
+  body {
+    overflow: visible !important;
+    height: auto !important;
+  }
+}
